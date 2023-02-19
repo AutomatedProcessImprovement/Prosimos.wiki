@@ -44,3 +44,8 @@ Due to the fact that events and tasks "live" in the same priority queue, we stil
 
 ## High-level architecture design ##
 
+The domain model diagram is visualised below.
+
+![Domain model diagram for prioritisation](diagrams/prioritisation_domain.png)
+
+Composition link is being used for all relationships in the diagram. This is followed by a use case that it does not make sense to have any of the domain elements individually. For example, having `AndRule` without a parent of `OrRule` element is not contributing to any of the specified requirement. This means `AndRule` should exist only together in composition with `OrRule`. As a result, deleting `OrRule` results in deleting the underlying `AndRule`, as well (we should not be left with an orphaned `AndRule`). 
